@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление сотрудниками</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-size: 28px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: #34495e;
+            font-size: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        .form-group input {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52,152,219,0.2);
+        }
+
+        .btn-submit {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-delete {
+            padding: 6px 14px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .table-container h2 {
+            padding: 20px 25px;
+            color: #34495e;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        thead th {
+            padding: 13px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.15s;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .notification {
+            display: none;
+            max-width: 700px;
+            margin: 0 auto 20px auto;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .notification.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .notification.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<h1>👥 Управление сотрудниками</h1>
+
+<div id="notification" class="notification"></div>
+
+<div class="form-container">
+    <h2>Добавить сотрудника</h2>
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="fullName">ФИО</label>
+            <input type="text" id="fullName" placeholder="Иванов Иван Иванович">
+        </div>
+
+        <div class="form-group">
+            <label for="phoneNumber">Номер телефона</label>
+            <input type="text" id="phoneNumber" placeholder="+79991234567">
+        </div>
+
+        <div class="form-group">
+            <label for="position">Должность</label>
+            <input type="text" id="position" placeholder="Backend Developer">
+        </div>
+
+        <div class="form-group">
+            <label for="createdDate">Дата создания</label>
+            <input type="date" id="createdDate">
+        </div>
+
+    </div>
+    <button class="btn-submit" onclick="createEmployee()">✚ Создать сотрудника</button>
+</div>
+
+<div class="table-container">
+    <h2>Список сотрудников</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Должность</th>
+            <th>Дата создания</th>
+            <th>Действие</th>
+        </tr>
+        </thead>
+        <tbody id="employeeTableBody">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const API_URL = '/api/employees';
+
+    async function loadEmployees() {
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error('Ошибка загрузки данных');
+            }
+
+            const employees = await response.json();
+            renderTable(employees);
+
+        } catch (error) {
+            showNotification('Не удалось загрузить список сотрудников', 'error');
+        }
+    }
+
+    function renderTable(employees) {
+        const tbody = document.getElementById('employeeTableBody');
+
+        if (employees.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">Сотрудники не найдены. Добавьте первого!</td>
+                </tr>`;
+            return;
+        }
+
+        tbody.innerHTML = employees.map(emp => `
+            <tr>
+                <td>${emp.id}</td>
+                <td>${emp.fullName}</td>
+                <td>${emp.phoneNumber}</td>
+                <td>${emp.position}</td>
+                <td>${formatDate(emp.createdDate)}</td>
+                <td>
+                    <button class="btn-delete" onclick="deleteEmployee(${emp.id})">
+                        🗑 Удалить
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async function createEmployee() {
+        const fullName    = document.getElementById('fullName').value.trim();
+        const phoneNumber = document.getElementById('phoneNumber').value.trim();
+        const position    = document.getElementById('position').value.trim();
+        const createdDate = document.getElementById('createdDate').value;
+
+        if (!fullName || !phoneNumber || !position || !createdDate) {
+            showNotification('Пожалуйста, заполните все поля', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ fullName, phoneNumber, position, createdDate })
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Ошибка создания');
+            }
+
+            clearForm();
+            showNotification('Сотрудник успешно добавлен!', 'success');
+            loadEmployees();
+
+        } catch (error) {
+            showNotification(error.message, 'error');
+        }
+    }
+
+    async function deleteEmployee(id) {
+        if (!confirm('Вы уверены, что хотите удалить этого сотрудника?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: 'DELETE'
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка удаления');
+            }
+
+            showNotification('Сотрудник удалён', 'success');
+            loadEmployees();
+
+        } catch (error) {
+            showNotification(error.message, 'error');
+        }
+    }
+
+    function showNotification(message, type) {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.className = `notification ${type}`;
+        notification.style.display = 'block';
+
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '—';
+        const [year, month, day] = dateStr.split('-');
+        return `${day}.${month}.${year}`;
+    }
+
+    function clearForm() {
+        document.getElementById('fullName').value = '';
+        document.getElementById('phoneNumber').value = '';
+        document.getElementById('position').value = '';
+        document.getElementById('createdDate').value = '';
+    }
+
+    loadEmployees();
+</script>
+
+</body>
+</html>
